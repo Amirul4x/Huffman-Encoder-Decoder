@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huffman Archive - Professional Data Analytics</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: "#ecfdf5",
+              100: "#d1fae5",
+              400: "#34d399",
+              500: "#10b981",
+              600: "#059669",
+              700: "#047857",
+              800: "#065f46",
+              900: "#064e3b",
+            },
+            accent: {
+              50: "#f0fdf4",
+              100: "#dcfce7",
+              400: "#4ade80",
+              500: "#22c55e",
+              600: "#16a34a",
+              700: "#15803d",
+            },
+            highlight: {
+              50: "#ecfeff",
+              100: "#cffafe",
+              400: "#22d3ee",
+              500: "#06b6d4",
+              600: "#0891b2",
+            },
+            neutral: {
+              50: "#fafafa",
+              100: "#f5f5f5",
+              200: "#e5e5e5",
+              700: "#404040",
+              800: "#262626",
+              900: "#171717",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            mono: ["Roboto Mono", "monospace"],
+          },
+          boxShadow: {
+            material:
+              "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+            "material-lg":
+              "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+            glow: "0 0 25px rgba(16, 185, 129, 0.4)",
+            "glow-cyan": "0 0 25px rgba(6, 182, 212, 0.4)",
+          },
+          backgroundImage: {
+            "gradient-primary":
+              "linear-gradient(135deg, #10b981 0%, #22c55e 100%)",
+            "gradient-accent":
+              "linear-gradient(135deg, #22c55e 0%, #06b6d4 100%)",
+            "gradient-soft":
+              "linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%)",
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-gradient-soft text-neutral-900 font-sans min-h-screen flex flex-col">
+  <!-- Header -->
+  <header
+    class="bg-white/95 backdrop-blur-sm border-b border-primary-100 sticky top-0 z-30 shadow-lg shadow-primary-600/10">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-gradient-primary rounded-lg text-white shadow-glow">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight tracking-tight bg-gradient-primary bg-clip-text text-transparent">
+            Huffman Encoding & Decoding System
+          </h1>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="flex items-center bg-primary-50 p-1 rounded-xl border border-primary-200">
+        <button
+          class="mode-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 active bg-gradient-primary text-white shadow-glow"
+          data-mode="encode">
+          Encode
+        </button>
+        <button
+          class="mode-btn px-4 py-1.5 rounded-lg text-sm font-medium text-primary-600 hover:text-primary-700 hover:bg-primary-50 transition-all duration-200"
+          data-mode="decode">
+          Decode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-8">
+    <!-- Encode Interface -->
+    <div id="encode-section" class="section space-y-8 animate-fade-in">
+      <!-- Input Card -->
+      <div class="bg-white rounded-2xl border border-primary-100 shadow-material overflow-hidden">
+        <div
+          class="px-6 py-4 border-b border-primary-100 bg-gradient-to-r from-primary-50/50 to-accent-50/50 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-gradient-primary rounded-full"></span>
+            <h2 class="font-bold text-neutral-800">Enter Text</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex gap-4 text-xs font-bold text-neutral-400 uppercase tracking-widest">
+              <span class="flex items-center gap-1.5">
+                <span id="input-length" class="text-neutral-900">0</span>
+                <span class="opacity-50">chars</span>
+              </span>
+            </div>
+            <button id="load-sample-btn"
+              class="text-sm font-bold text-primary-600 hover:text-primary-700 underline decoration-primary-600/30 underline-offset-4 transition-all">
+              Load Sample
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <textarea id="input-text"
+            class="w-full h-48 p-4 bg-white border border-primary-200 rounded-xl focus:ring-4 focus:ring-primary-600/20 focus:border-primary-600 transition-all outline-none resize-none font-mono text-sm leading-relaxed text-neutral-700"
+            placeholder="Paste or type text for compression..."></textarea>
+
+          <div class="mt-6 flex flex-col md:flex-row items-center gap-4">
+            <div class="relative w-full md:flex-1">
+              <input type="file" id="file-upload" accept=".txt" class="hidden" />
+              <label for="file-upload"
+                class="flex items-center gap-3 px-4 py-3 bg-white border border-neutral-200 rounded-xl cursor-pointer hover:border-primary-600/50 hover:bg-primary-50/30 transition-all group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-neutral-400 group-hover:text-primary-600"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                </svg>
+                <span id="file-label-text" class="text-sm font-semibold text-neutral-500">Attach .txt file</span>
+              </label>
+            </div>
+            <button id="encode-btn"
+              class="w-full md:w-auto px-10 py-3 bg-gradient-primary text-white font-bold rounded-xl hover:shadow-glow active:transform active:scale-95 transition-all shadow-lg">
+              Process
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encode Results Shell -->
+      <div id="encode-results" class="hidden space-y-8">
+        <!-- 1. Compression Performance Analysis (Top row) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up">
+          <div class="md:col-span-3">
+            <h3 class="text-[15px] font-black uppercase tracking-[0.1em] text-neutral-400 mb-4 px-1">
+              Performance Analysis
+            </h3>
+          </div>
+          <div id="compression-stats-sidebar" class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Stats cards injected here -->
+          </div>
+        </div>
+
+        <!-- 2. Huffman Tree Structure -->
+        <div class="bg-white rounded-2xl border border-neutral-200 shadow-material overflow-hidden animate-fade-in-up"
+          style="animation-delay: 100ms">
+          <div class="px-6 py-4 border-b border-neutral-100 bg-neutral-50/30 flex items-center justify-between">
+            <h3 class="font-bold text-neutral-800">Huffman Tree Structure</h3>
+            <div id="tree-info-compact"
+              class="flex gap-4 text-[10px] font-bold text-neutral-400 uppercase tracking-widest"></div>
+          </div>
+          <div id="tree-visualization"
+            class="p-6 font-mono text-xs leading-relaxed text-primary-600 overflow-auto custom-scrollbar max-h-[600px] bg-neutral-50/20 whitespace-pre">
+          </div>
+          <div
+            class="px-6 py-2 bg-neutral-50/50 border-t border-neutral-100 text-[10px] font-bold text-neutral-400 uppercase tracking-widest text-center">
+            Structural tree representation
+          </div>
+        </div>
+
+        <!-- 3. Frequency Analysis & Huffman Code Prefix-Free Mapping (Side-by-Side) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in-up" style="animation-delay: 200ms">
+          <!-- Frequency Analysis Card -->
+          <div class="bg-white rounded-2xl border border-neutral-200 shadow-material flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-neutral-100 bg-neutral-50/30 flex items-center justify-between">
+              <h3 class="font-bold text-neutral-800">Frequency Analysis</h3>
+              <span id="frequency-count-badge"
+                class="px-2 py-0.5 bg-neutral-100 text-neutral-500 text-[9px] font-bold rounded-lg border border-neutral-200 uppercase tracking-widest">0/span
+                >
+            </div>
+            <div id="frequency-table" class="flex-grow overflow-y-auto max-h-[400px] custom-scrollbar p-2"></div>
+          </div>
+
+          <!-- Huffman Code Prefix-Free Mapping -->
+          <div class="bg-white rounded-2xl border border-neutral-200 shadow-material flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-neutral-100 bg-neutral-50/30 flex items-center justify-between">
+              <h3 class="font-bold text-neutral-800">Huffman Code Analysis</h3>
+              <button id="download-codes"
+                class="text-[10px] font-bold text-primary-600 hover:underline uppercase tracking-widest">
+                Download .json
+              </button>
+            </div>
+            <div id="codes-table" class="flex-grow overflow-y-auto max-h-[400px] custom-scrollbar p-2"></div>
+          </div>
+        </div>
+
+        <!-- 4. Encoded Bitstream (Bottom) -->
+        <div id="binary-preview-container"
+          class="bg-white rounded-2xl border border-neutral-200 shadow-material overflow-hidden animate-fade-in-up"
+          style="animation-delay: 300ms">
+          <div
+            class="px-6 py-4 border-b border-neutral-100 bg-neutral-50/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-neutral-800">
+                Binary Representation
+              </h3>
+              <div id="payload-stats"
+                class="mt-1 flex gap-3 text-[10px] font-bold text-neutral-400 uppercase tracking-widest"></div>
+            </div>
+            <div class="flex gap-4">
+              <button id="copy-binary"
+                class="text-[10px] font-bold text-primary-600 bg-primary-50 px-3 py-1.5 rounded-lg border border-primary-100 hover:bg-primary-100 transition-all flex items-center gap-2 uppercase tracking-widest">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                Copy Bitstream
+              </button>
+              <button id="download-encoded"
+                class="text-[10px] font-bold text-white bg-neutral-900 px-3 py-1.5 rounded-lg border border-neutral-800 hover:bg-black transition-all uppercase tracking-widest">
+                Download Encoded File(.bin)
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div id="binary-preview"
+              class="font-mono text-xs text-neutral-600 bg-neutral-50 rounded-xl p-6 border border-neutral-100 h-64 overflow-y-auto custom-scrollbar break-all leading-loose">
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-[9px] font-bold text-neutral-400 uppercase tracking-[0.2em]">Result Visualization</span>
+              <span id="bit-length-badge"
+                class="px-2 py-0.5 bg-neutral-100 text-neutral-500 text-[9px] font-mono font-bold rounded">0 bits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decode Interface -->
+    <div id="decode-section" class="hidden section space-y-8 animate-fade-in opacity-0 translate-y-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 shadow-material p-8">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="p-2 bg-neutral-100 rounded-lg text-neutral-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold uppercase tracking-tight">
+              Upload Encoded File
+            </h2>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="relative">
+            <input type="file" id="encoded-file-upload" accept=".bin" class="hidden" />
+            <label for="encoded-file-upload"
+              class="flex flex-col items-center justify-center py-16 border-2 border-dashed border-neutral-200 rounded-2xl cursor-pointer hover:border-primary-600 hover:bg-primary-50/10 transition-all group">
+              <div
+                class="w-14 h-14 bg-neutral-50 text-neutral-400 group-hover:bg-primary-600 group-hover:text-white rounded-full flex items-center justify-center mb-4 transition-all shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <span class="text-sm font-bold text-neutral-700" id="encoded-file-label">Select Encoded Binary File
+                (.bin)</span>
+              <span id="encoded-file-name"
+                class="mt-4 px-4 py-1.5 bg-primary-100 text-primary-700 text-xs font-bold rounded-full hidden"></span>
+            </label>
+          </div>
+
+          <button id="decode-btn" disabled
+            class="w-full py-4 bg-primary-600 text-white font-bold uppercase rounded-xl disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary-700 active:transform active:scale-95 transition-all shadow-lg shadow-primary-600/30">
+            Decode File
+          </button>
+        </div>
+      </div>
+
+      <!-- Decode Output Shell -->
+      <div id="decode-results" class="hidden animate-fade-in space-y-6">
+        <div class="bg-white rounded-2xl border border-neutral-200 shadow-material overflow-hidden">
+          <div class="px-6 py-4 border-b border-neutral-100 bg-neutral-50/30 flex items-center justify-between">
+            <h3 class="font-bold uppercase text-neutral-800">Decoded Output</h3>
+            <div id="decode-stats-compact" class="flex gap-4"></div>
+          </div>
+          <div class="p-6 space-y-4">
+            <textarea id="decoded-text" readonly
+              class="w-full h-80 p-5 bg-neutral-50/50 border border-neutral-100 rounded-xl font-mono text-sm leading-relaxed text-neutral-700 outline-none resize-none custom-scrollbar"
+              placeholder="Recovered data stream..."></textarea>
+
+            <div class="flex items-center justify-between">
+              <button id="download-decoded"
+                class="px-8 py-3 bg-neutral-900 text-white font-bold rounded-xl text-sm hover:bg-black transition-all shadow-lg shadow-black/20">
+                Save As Original (.txt)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="verification-card"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-20 border-t border-neutral-200 bg-white py-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-2 h-2 bg-primary-600 rounded-full animate-pulse"></div>
+          <p class="text-[12px] font-black uppercase tracking-[0.2em] text-neutral-900">
+            Huffman Encoding & Decoding System
+          </p>
+        </div>
+        <p class="text-xs text-neutral-400 font-medium">
+          Md Amirul Islam &bull; Nanjing University of Posts and Telecomunications
+        </p>
+        <p class="text-[10px] text-neutral-400 mt-1">
+          &copy; 2026 Course Design.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Loading -->
+  <div id="loading"
+    class="fixed inset-0 bg-white/90 backdrop-blur-md flex flex-col items-center justify-center z-50 hidden">
+    <div class="w-16 h-16 border-4 border-primary-600/10 border-t-primary-600 rounded-full animate-spin"></div>
+    <p class="mt-6 text-[10px] font-black text-neutral-500 uppercase tracking-[0.4em] animate-pulse">
+      Processing
+    </p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/huffman.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

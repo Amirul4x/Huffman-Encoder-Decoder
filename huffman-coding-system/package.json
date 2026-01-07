@@ -1,0 +1,26 @@
+{
+  "name": "huffman-coding-system",
+  "version": "1.0.0",
+  "description": "Huffman Coding/Decoding System for efficient data transmission",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node main.js",
+    "encode": "node main.js encode",
+    "decode": "node main.js decode",
+    "test": "node tests/test.js"
+  },
+  "keywords": [
+    "huffman",
+    "coding",
+    "compression",
+    "encoding",
+    "decoding",
+    "data-compression"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}

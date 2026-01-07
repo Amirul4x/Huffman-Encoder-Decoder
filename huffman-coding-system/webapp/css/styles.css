@@ -1,0 +1,193 @@
+/* Huffman Archive - Sleek Emerald-Green UI Styles (v10.0) */
+
+:root {
+  --m3-primary: #10b981;
+  --m3-accent: #22c55e;
+  --m3-highlight: #06b6d4;
+  --m3-surface: #ffffff;
+  --m3-background: #fafafa;
+  --m3-text: #171717;
+  --m3-text-secondary: #404040;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar Engineering */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
+  border-radius: 10px;
+  border: 1px solid #f5f5f5;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #059669 0%, #16a34a 100%);
+}
+
+/* Vibrant Visualization Tiles */
+#tree-visualization,
+#binary-preview {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  color: #065f46;
+  border: 2px solid #d1fae5;
+  box-shadow: inset 0 2px 4px 0 rgba(16, 185, 129, 0.05);
+}
+
+/* Material Typography */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Enhanced Table Aesthetics */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #10b981;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-bottom: 2px solid #34d399;
+}
+
+td {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #171717;
+  border-bottom: 1px solid #f5f5f5;
+  transition: all 0.2s ease;
+}
+
+tr:hover td {
+  background: linear-gradient(to right, #ecfdf5 0%, #f0fdf4 100%);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Key Display Chips */
+.code-inline {
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #d1fae5 0%, #dcfce7 100%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #34d399;
+  color: #047857;
+}
+
+/* Active Mode Styling */
+.mode-btn.active {
+  background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
+  color: white;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Status Badges */
+.v-success {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid #86efac;
+  color: #166534;
+}
+
+.v-error {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 2px solid #fca5a5;
+  color: #991b1b;
+}
+
+/* Fix for footer at bottom */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto;
+}
+
+/* Card Depth Enhancement */
+.shadow-material {
+  box-shadow: 0 1px 2px 0 rgba(16, 185, 129, 0.1);
+}
+
+/* Highlight for bitstream */
+#binary-preview {
+  line-height: 1.8;
+}
+
+.bit-0 {
+  color: #22c55e;
+}
+.bit-1 {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #10b981 0%, #22c55e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
